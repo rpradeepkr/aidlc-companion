@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build artifacts & Compiler caches
+dist/
+out/
+build/
+webview-dist/
+*.vsix
+*.tsbuildinfo
+.tsbuildinfo
+
+# Sensitive credentials & environment variables
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.cert
+
+# VS Code runtime & local state
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+.vscode/aidlc-state.json
+
+# Logs & debugging
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Other docus
+aidlc implementation plan p1.md 
+docs/aidlc/

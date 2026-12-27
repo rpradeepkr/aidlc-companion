@@ -1,0 +1,16 @@
+# Only ship: package.json, README.md, CHANGELOG.md, LICENSE, images/icon.png, dist/extension.js, webview-dist/**
+src/**
+out/**
+node_modules/**
+esbuild.mjs
+tsconfig.json
+*.tsbuildinfo
+**/*.map
+**/*.ts
+!dist/**/*.js
+.vscode/**
+.vscode-test/**
+.gitignore
+*.vsix
+images/*.svg
+webview-dist/index.html

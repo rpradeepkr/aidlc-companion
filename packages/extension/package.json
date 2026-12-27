@@ -1,0 +1,121 @@
+{
+  "name": "aidlc-companion",
+  "displayName": "AIDLC Companion",
+  "description": "AI-driven development lifecycle companion: turn an idea into requirements, architecture (with Mermaid diagrams), implementation plans, test specs and deployment plans.",
+  "version": "0.0.1",
+  "publisher": "aidlc",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1E1E1E",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aidlc/aidlc-companion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aidlc/aidlc-companion/issues"
+  },
+  "homepage": "https://github.com/aidlc/aidlc-companion#readme",
+  "qna": "marketplace",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "sdlc",
+    "architecture",
+    "requirements",
+    "mermaid",
+    "planning",
+    "copilot",
+    "ollama",
+    "llm"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "AIDLC Companion requires workspace trust to manage project architecture documents and interact with configured AI models."
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Markdown export uses the VS Code workspace filesystem API; local AI providers such as Ollama may be unreachable in remote/virtual workspaces."
+    }
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "aidlc.start",
+        "title": "Open Companion",
+        "category": "AIDLC"
+      }
+    ],
+    "configuration": {
+      "title": "AIDLC Companion",
+      "properties": {
+        "aidlc.generation.maxOutputTokens": {
+          "type": "number",
+          "default": 8192,
+          "minimum": 1024,
+          "maximum": 131072,
+          "description": "Maximum output tokens requested per AI call (and per Architecture section). Raise this if using reasoning models that spend tokens on internal thinking."
+        },
+        "aidlc.generation.maxContinuations": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Maximum automatic continuation calls when a response is truncated by the output token limit."
+        },
+        "aidlc.generation.requestTimeoutSeconds": {
+          "type": "number",
+          "default": 300,
+          "minimum": 30,
+          "maximum": 1800,
+          "description": "Seconds to wait for the first chunk of a streaming AI response before timing out."
+        },
+        "aidlc.generation.idleTimeoutSeconds": {
+          "type": "number",
+          "default": 120,
+          "minimum": 15,
+          "maximum": 900,
+          "description": "Maximum seconds of silence between streamed chunks before timing out."
+        },
+        "aidlc.ollama.contextWindow": {
+          "type": "number",
+          "default": 16384,
+          "minimum": 2048,
+          "maximum": 262144,
+          "description": "Context window (num_ctx) sent to local Ollama models for prompt plus output tokens."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package:prod",
+    "compile": "npm run typecheck && node esbuild.mjs",
+    "build": "npm run compile",
+    "package:prod": "npm run build --prefix ../shared && npm run build --prefix ../webview && npm run typecheck && node esbuild.mjs --production",
+    "typecheck": "tsc -p ./ --noEmit",
+    "watch": "node esbuild.mjs --watch",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true});require('fs').rmSync('webview-dist',{recursive:true,force:true})\"",
+    "vsce:package": "vsce package --no-dependencies",
+    "vsce:publish": "vsce publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@aidlc/shared": "*",
+    "@types/node": "^20.12.7",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.4.5"
+  }
+}

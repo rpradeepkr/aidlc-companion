@@ -1,0 +1,28 @@
+{
+  "name": "aidlc-companion-monorepo",
+  "version": "0.0.1",
+  "private": true,
+  "description": "AIDLC Companion - AI-Driven Development Lifecycle VS Code Extension (monorepo)",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "compile": "npm run compile --workspace=@aidlc/shared && npm run compile --workspace=@aidlc/webview && npm run compile --workspace=aidlc-companion",
+    "watch": "npm run watch --workspaces --if-present",
+    "build": "npm run build --workspace=@aidlc/shared && npm run build --workspace=@aidlc/webview && npm run build --workspace=aidlc-companion",
+    "test": "npm run test --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present",
+    "package": "npm run vsce:package --workspace=aidlc-companion",
+    "publish:marketplace": "npm run vsce:publish --workspace=aidlc-companion"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "overrides": {
+    "zod": "^4.6.7"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}
