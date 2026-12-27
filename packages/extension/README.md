@@ -56,7 +56,7 @@ Each completed stage is saved to `docs/aidlc/<stage>.md` in your first workspace
 - **Logs**: open the **Output** panel and select **AIDLC Companion**. Use *Developer: Set Log Level…* for more detail.
 
 ## Feedback
-Report bugs and request features on the [issue tracker](https://github.com/aidlc/aidlc-companion/issues).
+Report bugs and request features on the [issue tracker](https://github.com/rpradeepkr/aidlc-companion/issues).
 
 ## License
 [MIT](LICENSE)

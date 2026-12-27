@@ -12,12 +12,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/aidlc/aidlc-companion.git"
+    "url": "https://github.com/rpradeepkr/aidlc-companion.git"
   },
   "bugs": {
-    "url": "https://github.com/aidlc/aidlc-companion/issues"
+    "url": "https://github.com/rpradeepkr/aidlc-companion/issues"
   },
-  "homepage": "https://github.com/aidlc/aidlc-companion#readme",
+  "homepage": "https://github.com/rpradeepkr/aidlc-companion#readme",
   "qna": "marketplace",
   "engines": {
     "vscode": "^1.90.0"
