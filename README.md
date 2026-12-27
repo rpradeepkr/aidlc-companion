@@ -1,85 +1,65 @@
 # AIDLC Companion
 
-> **AI-Driven Development Lifecycle VS Code Extension**
+I built AIDLC Companion because starting a project with AI usually turns into a messy, unstructured chat. You bounce between asking for requirements, sketching an architecture, losing track of decisions, and manually copying stuff into docs.
 
-AIDLC Companion is an open-source development assistant that guides developers through the AI-assisted software lifecycle — from idea conception and requirements definition to architecture design, implementation planning, testing, and deployment.
+This extension keeps that whole flow inside VS Code in six clear steps. Each step builds on the one before it, and every output gets saved cleanly as a Markdown file in your project so you actually own your specs.
 
----
+**VS Extension UI**
 
-## Key Features
+<img width="1280" height="402" alt="image" src="https://github.com/user-attachments/assets/65836c35-31cc-4634-9d48-44ff4b466816" />
 
-- **Six-Stage Lifecycle**:
-  1. *Idea Generation*: Refine raw thoughts into structured product concepts.
-  2. *Requirements Engineering*: Produce functional and non-functional specifications.
-  3. *Architecture Design*: Two-phase auto-chaining generating topology, tech stacks, and live interactive Mermaid diagrams.
-  4. *Implementation Planning*: Generate phased, actionable engineering tasks.
-  5. *Testing & Acceptance*: Acceptance criteria, unit/integration test specifications.
-  6. *Deployment & Release*: CI/CD pipelines, containerization, and rollout plans.
+**Live Mermaid Diagram**
 
-- **Multi-Provider AI Engine**:
-  - Zero-config VS Code Language Model API (`vscode.lm`, GitHub Copilot).
-  - OpenAI Compatible endpoints (OpenAI, DeepSeek, Groq, Together, OpenRouter, NVIDIA NIM).
-  - Anthropic Claude API.
-  - Google Gemini API.
-  - Local, offline models with Ollama (`http://localhost:11434`).
+<img width="1209" height="583" alt="image" src="https://github.com/user-attachments/assets/db125858-cf86-4145-9989-5931cbfbcfa8" />
 
-- **Architecture Visualizer**:
-  - Built-in Mermaid preview with theme-adaptive visual rendering.
-  - User consent check before opening external diagrams in Mermaid.live.
 
-- **Markdown Export**:
-  - Automatically exports deliverables to `docs/aidlc/` markdown files using the VS Code workspace filesystem API.
+## How it works
 
----
+1. **Idea:** Start with a rough thought and shape it into a clear problem statement and product concept.
+2. **Requirements:** Break the concept down into functional and non-functional requirements.
+3. **Architecture:** Maps out the system design, tech stack, and a live Mermaid diagram right in the panel (you can toggle the raw source or open it in Mermaid.live if needed).
+4. **Implementation Plan:** Splits the design into phased, actionable tasks.
+5. **Testing:** Covers acceptance criteria and test specs.
+6. **Deployment:** Wraps up with CI/CD, containerization, and rollout notes.
 
-## Security & Privacy Highlights
+Every finished stage exports straight to `docs/aidlc/` in your workspace, ready to review, tweak, or commit to Git.
 
-- **Encrypted Credential Storage**: All API keys are held strictly in VS Code's encrypted `SecretStorage`. Keys are isolated per-provider and per-host, preventing cross-vendor key transmission.
-- **Zero Plaintext Key Leakage**: Decrypted API keys are kept in the Extension Host Node.js background process and are never sent over IPC to the Webview.
-- **Strict Transport Validation**: All remote endpoints must use `https://`. Plain `http://` is restricted strictly to local machine loopback addresses.
-- **Workspace Protection**: Workflow state and settings are kept in VS Code internal storage (`workspaceState` / `globalState`), not in the repository. Only the exported Markdown deliverables are written to `docs/aidlc/`.
-- **Workspace Trust**: Configured to respect VS Code Workspace Trust requirements.
+## Pick your own AI model
 
----
+Use whatever you already have access to:
 
-## Development & Building
+- **VS Code Language Model API (GitHub Copilot):** Works out of the box if you're signed in.
+- **OpenAI-compatible APIs:** Supports OpenAI, DeepSeek, Groq, Together, OpenRouter, NVIDIA NIM, or any custom endpoint.
+- **Anthropic Claude & Google Gemini:** Just drop in your API key.
+- **Ollama (local):** Run completely offline via `http://localhost:11434`.
 
-### Prerequisites
+## Security & privacy
 
-- Node.js (v18 or higher)
-- npm or pnpm
+- API keys are stored in VS Code's encrypted `SecretStorage`, scoped per provider (and per host for custom endpoints). They never leave the extension host and are never sent to the webview.
+- Remote endpoints have to use `https://`. Plain `http://` is only allowed for local loopback addresses like Ollama.
+- The extension stays disabled in untrusted workspaces.
+- Your workflow state lives in VS Code's internal storage rather than cluttering your repo.
 
-### Build Instructions
+## Trying it out locally
+
+You'll need Node.js 18+ and npm.
 
 ```bash
-# Install dependencies across workspaces
 npm install
-
-# Compile and build all packages (shared, extension, webview)
 npm run build
-
-# Run unit tests
 npm test
 ```
 
-### Packaging & Publishing
+Open the project in VS Code and hit **F5** to launch an Extension Development Host window. From there, open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **AIDLC: Open Companion**.
+
+To bundle a `.vsix` package:
 
 ```bash
-# Build everything and create packages/extension/aidlc-companion-<version>.vsix
 npm run package
-
-# Publish to the Visual Studio Marketplace (requires `vsce login <publisher>` or VSCE_PAT)
-npm run publish:marketplace
 ```
 
-The extension host is bundled with esbuild into `packages/extension/dist/extension.js`, and the React webview is built by Vite into `packages/extension/webview-dist/`, so the VSIX is self-contained.
+## Feedback & license
 
-### Debugging in VS Code
+If you run into a bug or have an idea for improving the workflow, feel free to open an issue.
 
-Press `F5` to start a new Extension Development Host window with the AIDLC Companion extension active. Run `AIDLC: Open Companion` from the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
-
----
-
-## License
-
-This project is open-source and released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
