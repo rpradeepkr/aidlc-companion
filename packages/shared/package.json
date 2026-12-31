@@ -8,7 +8,7 @@
     "build": "tsc -b",
     "compile": "tsc -b",
     "watch": "tsc -b -w",
-    "test": "vitest run",
+    "test": "vitest run src",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
@@ -16,6 +16,6 @@
   },
   "devDependencies": {
     "typescript": "^5.4.5",
-    "vitest": "^1.6.0"
+    "vitest": "^5.1.2"
   }
 }
